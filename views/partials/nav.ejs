@@ -1,0 +1,100 @@
+<header>
+    <nav class="nav nav-bg">
+        <div class="container-fluid m-2">
+            <div class="row">
+                <div class="col-md-4">
+                    <ul class="nav">
+                        <li class="nav-item"> <a class="nav-link" href="/user">Ghar ka <i
+                                    class="fa-solid fa-clothes-hanger"></i> Jhoola </a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <ul class="nav justify-content-center">
+                        <li class="nav-item">
+                            <!-- nav Links at the Center  -->
+                            <ul class="nav justify-content-center">
+                                <li class="nav-item"> <a class="nav-link" href="/user">Home</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="/upper">Clothing</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link" href="/category">
+                                        Category
+                                    </a>
+                                </li>
+                                <li class="nav-item"> <a class="nav-link" href="/lower">Bottoms</a></li>
+                                <li class="nav-item"> <a class="nav-link" href="/shoes">Shoes</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 p-0">
+                    <div class="row m-0 my p-0">
+                            <!-- Search Button placeholder -->
+                                 <div class="col-md-6 p-0">
+                            <form class="d-flex w-100" role="search" action="/search" method="get">
+                            <input type="text" name="query" class="form-control me-2" id="searchInput" placeholder="Search Products" required>
+                        </div>
+                        <div class="col-md-2 ps-1">
+                            <button class="btn btn-outline-light" type="submit">Search</button>
+                                    </form>
+                        </div>
+                        <div class="col-md-1 m-0 ps-1">
+                            <!-- Right Search Button  -->
+                                <form role="search" action="/logout" method="get">
+                                    <button type="submit" class="btn btn-outline-light">Logout</button>
+                                </form>
+                        </div>
+                        <div class="col-md-1 m-0 ps-5">
+                            <!-- Right Canvas  -->
+                            <button class="btn btn-outline-light" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" id="cart-btn"><i
+                                    class="fa-solid fa-cart-shopping"></i></button>
+
+                            <div class="offcanvas offcanvas-end my-wid" tabindex="-1" id="offcanvasRight"
+                                aria-labelledby="offcanvasRightLabel">
+                                <div class="offcanvas-header p-4 pb-0">
+                                    <h5 class="offcanvas-title" id="offcanvasRightLabel">Your Cart</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="offcanvas-body p-4">
+                                    <!-- Cart Elements -->
+                                    <!-- Remember toggle it with internal js  -->
+                                    <div id="cart-container">
+                                        <h3>Shopping Cart</h3>
+                                        <div id="cart-items"></div>
+                                        <p id="empty-cart-message" style="display: none; text-align: center;">Your cart is empty.</p>
+                                    </div>
+                                    <!-- Cashout -->
+                                    <hr class="mt-0">
+                                    <div class="p-0">
+                                        <div class="row my-2 m-0">
+                                            <div class="col-md-4">
+                                                <p class="p-0">Total Items: <span id="number-item"></span></p>
+                                            </div>
+                                            <div class="col-md-8 align-bottom final-price">
+                                                Total Cart Price: ₹<span id="total-cart-price">0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <form action="/checkout" method="get">
+                                        <button type="submit" class="btn btn-success w-100" onclick="oncheck()">CheckOut</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<div id="alert" class="alert alert-dark d-none w-25 m-auto sticky-top" style="top: 20px;" role="alert">
+    <h4 class="text-center mb-0">
+      Added to Cart!
+    </h4>
+</div>
+<div id="placedorder" class="alert alert-dark d-none w-25 m-auto sticky-top" style="top: 20px;" role="alert">
+    <h4 class="text-center mb-0">
+      Order Placed!
+    </h4>
+</div>

@@ -1,0 +1,91 @@
+<%- include('partials/header1.ejs'); -%>
+<%- include('partials/nav.ejs'); -%>  
+<section>
+    <div class="myback">
+        <div class="container h-100">
+            <h1 class="my-text">Welcome to My Store</h1>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="p-5 m-0">
+        <div class="card mb-0 my-bg" style="width:100%">
+            <div class="row">
+                <div class="col-md-6 ps-2 p-0" style="object-fit:contain;">
+                        <img src="/img/sw-1.jpg" class="img-fluid rounded-start m-0 ps-1" alt="Product Image">
+                </div>
+                <div class="col-md-6 my-pad">
+                    <h5 class="card-title text-start fs-3 wh-text">
+                        WHITE ROCKY SPORTS SHOES
+                    </h5>
+                    <p class="special-text wh-text">
+                        Step up your outdoor adventures with these White Sports Shoes for Trekking. Designed for durability and comfort, they feature a breathable mesh upper for ventilation and a cushioned sole for superior support on rough terrains. The anti-slip outsole ensures a strong grip, making them perfect for trekking, hiking, and long walks. Stay stylish and comfortable on every journey!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="pb-5 pro-sec">
+    <div class="row p-5 pb-0 m-5 my-0">
+        <% products.slice(0, 13).forEach(product => { %> <!-- Limit to 9 products -->
+            <% if (product.category == "upper" || product.category == "lower") { %>
+                <div class="col-md-3 mt-2 mb-2 h-100">
+                    <form action="/product-specific" method="post" class="product-form">
+                        <input type="hidden" name="productId" value="<%= product.id %>">
+                        <div class="my-card" id="product-list">
+                            <!-- Image Click Triggers Form Submit -->
+                            <% if (product.first_image) { %>
+                                <img src="data:image/jpeg;base64,<%= product.first_image %>" 
+                                     class="img-container product-image" 
+                                     alt="Product Image"
+                                     data-product-id="<%= product.id %>">
+                            <% } else { %>
+                                <p>No image available</p>
+                            <% } %>
+                            <div class="my-card-body prod-rit">
+                                <h5 class="card-title">
+                                    <%= product.name %>
+                                </h5>
+                                <p class="card-title">
+                                    <del class="text-secondary"><%= product.discount %></del>
+                                    <%= product.price %> <span class="text-danger">70% off</span>
+                                </p>
+                                <p class="card-text">
+                                    <%= product.description %>
+                                </p>
+                                <div>
+                                    <!-- Add to Cart Button -->
+                                    <button type="button" class="add-to-cart btn btn-outline-light w-49" onclick="showAlert()" data-id="<%= product.id %>">
+                                        Add to Cart <i class="fa-solid fa-cart-shopping"></i>
+                                    </button>
+                                    <!-- Show More Button Triggers Form Submit -->
+                                    <input type="submit" class="btn btn-outline-light w-49 show-more" value="Show More">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            <% } %>
+        <% }) %>
+    </div>
+</section>
+
+<script>
+    let message = "<%= mess%>";
+      if (message == "3123"){
+        const alert = document.getElementById('placedorder');
+        alert.classList.remove('d-none');
+        alert.classList.add('show');
+      
+        setTimeout(() => {
+          alert.classList.remove('show');
+          setTimeout(() => alert.classList.add('d-none'), 500);
+        }, 2500);
+      }
+</script>
+<%- include('partials/commfoot.ejs'); -%>
+<%- include('partials/footer1.ejs'); -%>

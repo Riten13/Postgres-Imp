@@ -1,0 +1,39 @@
+<%- include('partials/header1.ejs'); -%>
+<%- include('partials/nav.ejs'); -%>
+  <div class="container my-5 ">
+    <section class="main">
+      <div class="row">
+        <div class="col-md-6 pb-4">
+          <form action="/upper" method="get" class="product-form">
+              <div class="collect-up ps-1 " onclick="this.closest('form').submit()">
+                <h1 class="coll-text">Upper-Ware</h1>
+              </div>
+          </form>
+        </div>
+        <div class="col-md-6 pb-2">
+            <form action="/lower" method="get" class="product-form">
+              <div class="collect-bot ps-4" onclick="this.closest('form').submit()">
+                <h1 class="coll-text">Bottom-Ware</h1>
+              </div>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <form action="/shoes" method="get" class="product-form">
+              <div class="collect-shoe ps-1" onclick="this.closest('form').submit()">
+                <h1 class="coll-text">Shoes</h1>
+              </div>
+            </form>
+        </div>
+        <div class="col-md-6">
+          <form action="/accessories" method="get" class="product-form">
+            <div class="collect-access ps-1" onclick="this.closest('form').submit()">
+              <h1 class="coll-text">Accessories</h1>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <%- include('partials/commfoot.ejs'); -%>
+  <%- include('partials/footer1.ejs'); -%>

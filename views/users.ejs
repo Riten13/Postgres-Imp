@@ -1,0 +1,76 @@
+<%- include('partials/adhead.ejs'); -%>
+    <div class="container-fluid">
+        <!-- nav bar  -->
+        <div class="row flex-nowrap">
+            <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-dark my-width">
+                <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                    <a href="/"
+                        class="d-flex align-items-center pb-3 pt-2 mb-md-0 me-md-auto text-white text-decoration-none">
+                        <span class="fs-5 d-none d-sm-inline">Ghar ka <i
+                            class="fa-solid fa-clothes-hanger"></i> Jhoola</span>
+                    </a>
+                    
+                    <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start"
+                        id="menu">
+                        <li class="nav-item">
+                            <a href="/additem" class="nav-link align-middle px-0"> 
+                                <i class="fs-4 bi-house"></i> <i class="fa-sharp fa-solid fa-cart-shopping nom"></i><span
+                                    class="ms-1 d-none d-sm-inline nom">Add Item</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/order" class="nav-link px-0 align-middle">
+                                <i class="fs-4 bi-table"></i><i class="fa-duotone fa-solid fa-list nom"></i> <span 
+                                    class="ms-1 d-none d-sm-inline nom"> Orders</span></a>
+                        </li>
+                        <li>
+                            <a href="/products" class="nav-link px-0 align-middle">
+                                <i class="fs-4 bi-grid"></i> <i class="fa-solid fa-bags-shopping nom"></i> <span 
+                                    class="ms-1 d-none d-sm-inline nom">Products</span> </a>
+                        </li>
+                        <li>
+                            <a href="/adminusers" class="nav-link px-0 align-middle">
+                                <i class="fs-4 bi-people"></i><i class="fa-solid fa-users nom"></i> <span 
+                                    class="ms-1 d-none d-sm-inline nom">Customers</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- Logout Button  -->
+                    <form role="search" action="/logout" method="get" class="w-100 mb-3">
+                        <button type="submit" class="btn btn-outline-light w-100">Logout</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col py-3">
+                <h2>Users List</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(user=> { %>
+                <tr>
+                    <td>
+                        <%= user.id %>
+                    </td>
+                    <td>
+                        <%= user.email %>
+                    </td>
+                    <td>
+                        <%= user.password %>
+                    </td>
+                </tr>
+                <% }); %>
+        </tbody>
+    </table>
+            </div>
+        </div>
+    </div>
+    
+</body>
+
+</html>

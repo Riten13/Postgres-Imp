@@ -1,0 +1,22 @@
+
+<script>
+  let i=0;
+    function showAlert() {
+        const alert = document.getElementById('alert');
+        alert.classList.remove('d-none');
+        alert.classList.add('show');
+      
+        setTimeout(() => {
+          alert.classList.remove('show');
+          setTimeout(() => alert.classList.add('d-none'), 500);
+        }, 2500);
+      }
+      
+</script>
+<script src="/js/cart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+crossorigin="anonymous"></script>
+</body>
+
+</html>

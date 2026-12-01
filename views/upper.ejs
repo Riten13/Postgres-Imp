@@ -1,0 +1,50 @@
+<%- include('partials/header1.ejs'); -%>
+<%- include('partials/nav.ejs'); -%>
+
+<section class="pb-5 my-pro-fil">
+    <div class="row p-5 pb-0 m-5 my-0">
+        <% products.forEach(product => { %>
+                <div class="col-md-3 mt-2 mb-2 h-100">
+                    <form action="/product-specific" method="post" class="product-form this-form">
+                        <input type="hidden" name="productId" value="<%= product.id %>">
+                        <div class="my-card">
+                            <!-- Image Click Triggers Form Submit -->
+                            <% if (product.first_image) { %>
+                                <img src="data:image/jpeg;base64,<%= product.first_image %>" 
+                                     class="img-container product-image" 
+                                     alt="Product Image"
+                                     data-product-id="<%= product.id %>">
+                            <% } else { %>
+                                <p>No image available</p>
+                            <% } %>
+                            <div class="my-card-body">
+                                <h5 class="card-title">
+                                    <%= product.name %>
+                                </h5>
+                                <p class="card-title">
+                                    <del class="text-secondary"><%= product.discount %></del>
+                                    <%= product.price %> <span class="text-danger">70% off</span>
+                                </p>
+                                <p class="card-text">
+                                    <%= product.description %>
+                                </p>
+                                <div>
+                                    <!-- Add to Cart Button -->
+                                    <button type="button" class="add-to-cart btn btn-outline-light w-49" onclick="showAlert()" data-id="<%= product.id %>">
+                                        Add to Cart <i class="fa-solid fa-cart-shopping"></i>
+                                    </button>
+                                    <!-- Show More Button Triggers Form Submit -->
+                                    <input type="submit" class="btn btn-outline-light w-49 show-more" value="Show More">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+        <% }) %>    
+    </div>
+</section>
+
+
+
+        <%- include('partials/commfoot.ejs'); -%>
+            <%- include('partials/footer1.ejs'); -%>

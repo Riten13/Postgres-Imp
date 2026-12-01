@@ -1,0 +1,89 @@
+<%- include('partials/adhead.ejs'); -%>
+
+<div class="container-fluid">
+    <!-- nav bar  -->
+    <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-dark my-width">
+            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                <a href="/"
+                    class="d-flex align-items-center pb-3 pt-2 mb-md-0 me-md-auto text-white text-decoration-none">
+                    <span class="fs-5 d-none d-sm-inline">Ghar ka <i
+                        class="fa-solid fa-clothes-hanger"></i> Jhoola</span>
+                </a>
+                
+                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start"
+                    id="menu">
+                    <li class="nav-item">
+                        <a href="/additem" class="nav-link align-middle px-0"> 
+                            <i class="fs-4 bi-house"></i> <i class="fa-sharp fa-solid fa-cart-shopping nom"></i><span
+                                class="ms-1 d-none d-sm-inline nom">Add Item</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/order" class="nav-link px-0 align-middle">
+                            <i class="fs-4 bi-table"></i><i class="fa-duotone fa-solid fa-list nom"></i> <span 
+                                class="ms-1 d-none d-sm-inline nom"> Orders</span></a>
+                    </li>
+                    <li>
+                        <a href="/products" class="nav-link px-0 align-middle">
+                            <i class="fs-4 bi-grid"></i> <i class="fa-solid fa-bags-shopping nom"></i> <span 
+                                class="ms-1 d-none d-sm-inline nom">Products</span> </a>
+                    </li>
+                    <li>
+                        <a href="/adminusers" class="nav-link px-0 align-middle">
+                            <i class="fs-4 bi-people"></i><i class="fa-solid fa-users nom"></i> <span 
+                                class="ms-1 d-none d-sm-inline nom">Customers</span>
+                        </a>
+                    </li>
+                </ul>
+                <!-- Logout Button  -->
+                <form role="search" action="/logout" method="get" class="w-100 mb-3">
+                    <button type="submit" class="btn btn-outline-light w-100">Logout</button>
+                </form>
+            </div>
+        </div>
+        <div class="col py-3">
+            <h1>Add Item</h1>
+            <form action="/upload" method="POST" enctype="multipart/form-data" class="row g-3">
+                <div class="col-md-6">
+                  <label for="inputEmail4" class="form-label">Product Name</label>
+                  <input type="text" class="form-control" name="name" placeholder="Product Name" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="inputPassword4" class="form-label">Price</label>
+                  <input type="number" class="form-control" name="price" placeholder="Price" required />
+                </div>
+                <div class="col-12">
+                  <label for="inputAddress" class="form-label">Description</label>
+                  <textarea name="description" class="form-control" placeholder="Product Description"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label for="inputAddress" class="form-label">Quantity</label>
+                    <input type="number" name="quantity" class="form-control" placeholder="Product Qunatity" />
+                </div>
+                <div class="col-md-5 mt-5 ms-1">
+                    <label for="inputCity" class="form-label">Image</label>
+                    <input type="file" name="images" multiple required />
+                  </div>
+                <div class="col-md-6">
+                    <label for="inputPassword4" class="form-label me-2">Category:</label>
+                    <input type="radio" name="category" value="upper">
+                    <label for="inputRadio1" class="form-label me-2">Upper</label>
+                    <input type="radio" name="category" value="lower">
+                    <label for="inputRadio2" class="form-label me-2">Lower</label>
+                    <input type="radio" name="category" value="accessory">
+                    <label for="inputRadio3" class="form-label">Accessory</label>
+                    <input type="radio" name="category" value="shoes">
+                    <label for="inputRadio4" class="form-label">Shoes</label>
+                </div>
+                
+                
+                <div class="col-12">
+                    <button type="submit" class="btn btn-secondary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/adfoot.ejs'); -%>
